@@ -1,0 +1,59 @@
+{
+  "method": "Independent JavaScript recalculation from baseline file contents; not Python execution",
+  "baseline_commit": "18f8f69a494d700185aa2cfe1ca6a53903d62e73",
+  "complete_pairs_analysed": 86,
+  "counts_before_aggregation": 794081,
+  "aggregation": {
+    "Family": {
+      "legacy_counts_at_risk": 50205,
+      "corrected_counts": 794081,
+      "unexplained_loss": 0,
+      "sample_totals_preserved": true,
+      "categories": 121
+    },
+    "Order": {
+      "legacy_counts_at_risk": 2226,
+      "corrected_counts": 794081,
+      "unexplained_loss": 0,
+      "sample_totals_preserved": true,
+      "categories": 58
+    }
+  },
+  "sensitivity": [
+    {
+      "scenario": "legacy",
+      "features": 980,
+      "mean_distance": 178.01552521154395,
+      "mean_within_pair_distance": 133.0574459586678,
+      "distance_pearson_vs_legacy": 1
+    },
+    {
+      "scenario": "zero_0.5",
+      "features": 980,
+      "mean_distance": 32.39984947965452,
+      "mean_within_pair_distance": 19.432028760882748,
+      "distance_pearson_vs_legacy": 0.8707500024644728
+    },
+    {
+      "scenario": "zero_1",
+      "features": 980,
+      "mean_distance": 27.21482022557857,
+      "mean_within_pair_distance": 16.18602387690772,
+      "distance_pearson_vs_legacy": 0.8353670648508185
+    },
+    {
+      "scenario": "drop_all_zero",
+      "features": 943,
+      "mean_distance": 32.38555426195472,
+      "mean_within_pair_distance": 19.415575800002145,
+      "distance_pearson_vs_legacy": 0.8706110463895631
+    },
+    {
+      "scenario": "prevalence_5pct",
+      "features": 404,
+      "mean_distance": 31.01211979103236,
+      "mean_within_pair_distance": 18.219094349436666,
+      "distance_pearson_vs_legacy": 0.8364091569503206
+    }
+  ]
+}

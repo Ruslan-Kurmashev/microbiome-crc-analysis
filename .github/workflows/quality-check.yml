@@ -1,0 +1,29 @@
+name: Academic QC verification
+
+on:
+  push:
+    branches:
+      - qa/data-integrity
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Report environment
+        run: python3 --version
+      - name: Synthetic unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Real-input regression
+        run: python3 -m src.verify_baseline
