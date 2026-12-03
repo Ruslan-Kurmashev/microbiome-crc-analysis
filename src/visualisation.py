@@ -23,7 +23,7 @@ def start(title, subtitle, width=900, height=650):
 
 
 def finish(parts, height=650):
-    parts.append(text(32, height - 23, 'Exploratory QC | REVIEW — not approved for scientific release', 12, GREY))
+    parts.append(text(32, height - 23, 'Exploratory QC | REVIEW - not approved for scientific release', 12, GREY))
     return '\n'.join(parts + ['</svg>']) + '\n'
 
 
@@ -37,7 +37,7 @@ def pca_svg(scores, ratios, scenario):
         raise ValueError('Expected paired PCA coordinates')
     if any(not math.isfinite(v) for row in scores for v in row):
         raise ValueError('Nonfinite PCA coordinates')
-    parts = start('Paired tissue PCA — ' + scenario,
+    parts = start('Paired tissue PCA - ' + scenario,
                   f'{len(scores) // 2} complete pairs | CLR-transformed OTU counts')
     left, top, w, h = 95, 105, 650, 435
     xs, ys = zip(*scores)

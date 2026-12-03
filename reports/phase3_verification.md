@@ -1,4 +1,4 @@
-# Phase 3 — Verification record
+# Phase 3 - Verification record
 
 Date: 3 December 2026.
 

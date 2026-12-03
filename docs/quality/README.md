@@ -1,4 +1,4 @@
-# Academic QA case study — quality dossier
+# Academic QA case study - quality dossier
 
 **Version:** 1.0 draft for owner review • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
 

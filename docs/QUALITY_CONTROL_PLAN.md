@@ -1,4 +1,4 @@
-# Phase 1 — Input data integrity control plan
+# Phase 1 - Input data integrity control plan
 
 Scope: exploratory academic workflow, informed by ALCOA+ concepts; not a validated GxP system.
 

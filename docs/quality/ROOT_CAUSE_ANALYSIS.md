@@ -8,7 +8,7 @@ No regulated-system qualification, independent audit, signed approval or clinica
 
 Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ipynb) at baseline commit `18f8f69a494d700185aa2cfe1ca6a53903d62e73`, independent input inspection, and CI verification. Cell indices are zero-based. Confirmed direct software mechanisms are separated from inferred process gaps. No operator motives, organisational root causes or historical events are assumed.
 
-### CAPA-01 — Silent sample exclusion
+### CAPA-01 - Silent sample exclusion
 
 **Observed mechanism / evidence:** Historical notebook cells 5, 9 and 10 use an inner join without an unmatched-ID report.
 
@@ -16,7 +16,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Upstream exclusion rationale and potential selection bias remain unresolved (CAPA-07).
 
-### CAPA-02 — Unintended count loss
+### CAPA-02 - Unintended count loss
 
 **Observed mechanism / evidence:** Cell 3 groups by rank before normalising null labels; pandas drops null group keys by default.
 
@@ -24,7 +24,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Unknown is an annotation category, not an inferred taxon; exact taxonomy provenance open.
 
-### CAPA-03 — Pairing omitted
+### CAPA-03 - Pairing omitted
 
 **Observed mechanism / evidence:** Cells 5, 9 and 10 select SampleID and Var only, dropping ControlVar.
 
@@ -32,7 +32,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Descriptive scope only; formal paired inference not performed.
 
-### CAPA-04 — Unexamined zero-handling sensitivity
+### CAPA-04 - Unexamined zero-handling sensitivity
 
 **Observed mechanism / evidence:** Cell 10 hard-codes 1e-6 replacement without alternative scenarios.
 
@@ -40,7 +40,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Optimal biological zero treatment and independent validation not established.
 
-### CAPA-05 — Input integrity controls absent
+### CAPA-05 - Input integrity controls absent
 
 **Observed mechanism / evidence:** Historical notebook reads files directly with limited shape checking; no baseline SHA-256 or explicit schema gate.
 
@@ -48,7 +48,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Hashes identify repository inputs, not original sequencing data or authenticity.
 
-### CAPA-06 — Uncontrolled software environment and repeatability
+### CAPA-06 - Uncontrolled software environment and repeatability
 
 **Observed mechanism / evidence:** Unpinned historical requirements and inconsistent documented Python versions; no automated rerun.
 
@@ -56,7 +56,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Same-environment evidence only; OS image, wheel hashes and cross-platform equality not locked.
 
-### CAPA-07 — Incomplete source lineage and redistribution authority
+### CAPA-07 - Incomplete source lineage and redistribution authority
 
 **Observed mechanism / evidence:** Original project does not record exact upstream OTU/taxonomy files, transformations or data-use terms. Historical acquisition process unknown.
 
@@ -64,7 +64,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Remaining uncertainty:** Exact lineage and rights not established; pre-existing public inputs also require owner review; no new sample-level derivatives released.
 
-### CAPA-08 — Potentially misleading visual interpretation
+### CAPA-08 - Potentially misleading visual interpretation
 
 **Observed mechanism / evidence:** Cell 9 stacks Healthy and Tumor on top of each other for each selected Order; original PCA does not display pairing.
 

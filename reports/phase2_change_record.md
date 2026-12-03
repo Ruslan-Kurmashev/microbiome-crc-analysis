@@ -1,4 +1,4 @@
-# Change and verification record — Phase 2
+# Change and verification record - Phase 2
 
 Date: 3 December 2026.
 

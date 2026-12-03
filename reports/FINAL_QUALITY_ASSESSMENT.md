@@ -1,4 +1,4 @@
-# Final quality assessment — draft for owner review
+# Final quality assessment - draft for owner review
 
 **Version:** 1.0 draft for owner review • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
 

@@ -1,4 +1,4 @@
-# Phase 4 — Quality dossier verification
+# Phase 4 - Quality dossier verification
 
 Date: 3 December 2026.
 

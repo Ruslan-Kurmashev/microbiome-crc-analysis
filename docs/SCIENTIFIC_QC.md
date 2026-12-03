@@ -1,4 +1,4 @@
-# Phase 2 — Scientific quality control
+# Phase 2 - Scientific quality control
 
 Status: REVIEW. The historical notebook is preserved. The new standard-library module is an exploratory quality-control workflow, not a validated diagnostic tool or GxP system.
 

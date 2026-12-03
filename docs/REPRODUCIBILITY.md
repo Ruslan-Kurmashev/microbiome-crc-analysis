@@ -1,4 +1,4 @@
-# Phase 3 — Reproducible exploratory workflow
+# Phase 3 - Reproducible exploratory workflow
 
 ## Scope and scientific choices
 

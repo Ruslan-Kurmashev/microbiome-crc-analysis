@@ -6,7 +6,7 @@ No regulated-system qualification, independent audit, signed approval or clinica
 
 ## Scoring rubric (project-specific)
 
-Severity (S): 1 minor documentation/format effect; 2 meaningful analytical or interpretation effect; 3 major validity, traceability or data-use risk. Occurrence (O): 1 unlikely under current controls; 2 plausible; 3 observed or currently unresolved. Detection (D): 1 likely detected by explicit automated control; 2 partial/manual detection; 3 previously unreported or no adequate control. RPN = S × O × D (1–27). Scores are judgement-based, not measured frequencies or an official ICH scale. Severity is retained after controls. Residual estimates are provisional. A release gate overrides RPN; low RPN cannot establish acceptability. No formal risk acceptance has been granted.
+Severity (S): 1 minor documentation/format effect; 2 meaningful analytical or interpretation effect; 3 major validity, traceability or data-use risk. Occurrence (O): 1 unlikely under current controls; 2 plausible; 3 observed or currently unresolved. Detection (D): 1 likely detected by explicit automated control; 2 partial/manual detection; 3 previously unreported or no adequate control. RPN = S × O × D (1-27). Scores are judgement-based, not measured frequencies or an official ICH scale. Severity is retained after controls. Residual estimates are provisional. A release gate overrides RPN; low RPN cannot establish acceptability. No formal risk acceptance has been granted.
 
 | Risk | Failure mode | Before S/O/D | RPN | After S/O/D | RPN | Disposition |
 | --- | --- | --- | --- | --- | --- | --- |
