@@ -15,7 +15,7 @@ Academic quality-engineering case study. Records document implemented controls a
 | Order count loss | 2226 of 794081 matched counts (0.28%) | 0 unexplained loss; every sample conserved |
 | Paired structure | ControlVar omitted | 86 complete pairs; paired descriptive summaries |
 | Zero-handling sensitivity | One parameter | Five scenarios; biological optimum not selected |
-| Tests | No automated tests in baseline | 24/24 Phase 3 tests; actual-input regression |
+| Tests | No automated tests in baseline | 26/26 portfolio tests; actual-input regression |
 | Repeatability | No verification record | Two runs; 17 deterministic output hashes match |
 | Figures | Historical exploratory plots | 9 valid SVGs per run; structural verification |
 
@@ -35,3 +35,7 @@ See the [quality documentation index](../docs/quality/README.md).
 ## Phase 4 verification
 
 The complete existing pipeline and new dossier consistency check passed on commit `fffdd39783ed4427eb9057e289e2b83c57a67e96` in [CI run 47117551337](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). See [Phase 4 record](phase4_verification.md). The results establish technical verification only. See [scope and limitations](../docs/SCOPE.md).
+
+## Portfolio verification
+
+The presentation-ready implementation passed 26 synthetic tests, dossier consistency, actual-input regression, two full exploratory executions with exit 0, output completeness and exact repeatability. See [portfolio verification](PORTFOLIO_VERIFICATION.md) and [CI evidence](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47218909818).

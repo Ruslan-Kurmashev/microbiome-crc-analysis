@@ -22,9 +22,10 @@ A complete academic software case study in the analysis of paired colorectal tum
 | Preprocessing sensitivity scenarios | 5 |
 | Scientific figures generated per run | 9 |
 | Deterministic outputs reproduced exactly | 17 |
+| Automated tests passed | 26/26 |
 | QA records | 8 CAPA, 8 FMEA risks, 12 traceable requirements |
 
-Technical outcomes are supported by actual-input regression, synthetic unit tests and repeated execution in a pinned environment. See the [verification report](reports/phase4_verification.md) and [technical assessment](reports/FINAL_QUALITY_ASSESSMENT.md).
+Technical outcomes are supported by actual-input regression, synthetic unit tests and repeated execution in a pinned environment. See the [portfolio verification report](reports/PORTFOLIO_VERIFICATION.md), [CI evidence](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47218909818) and [technical assessment](reports/FINAL_QUALITY_ASSESSMENT.md).
 
 ## What the project demonstrates
 
@@ -91,6 +92,7 @@ python -m src.verify_quality_dossier
 | [Scientific methodology](docs/SCIENTIFIC_QC.md) | Paired analysis, aggregation and preprocessing |
 | [Reproducibility guide](docs/REPRODUCIBILITY.md) | Environment, commands and outputs |
 | [Quality dossier](docs/quality/README.md) | ALCOA+, root cause analysis, CAPA, FMEA and change control |
+| [Portfolio verification](reports/PORTFOLIO_VERIFICATION.md) | Final technical execution and test evidence |
 | [Final technical assessment](reports/FINAL_QUALITY_ASSESSMENT.md) | Before/after findings and evidence |
 | [Data provenance](docs/DATA_PROVENANCE.md) | Source matching and historical input lineage |
 | [Scope and limitations](docs/SCOPE.md) | Scientific boundaries, data-use scope and authorship |
