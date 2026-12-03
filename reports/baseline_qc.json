@@ -1,0 +1,41 @@
+{
+  "status": "REVIEW",
+  "method": "Independent programmatic inspection of baseline CSV/TSV file contents; not Python validator execution",
+  "baseline_commit": "18f8f69a494d700185aa2cfe1ca6a53903d62e73",
+  "samples": {
+    "otu": 190,
+    "metadata": 172,
+    "matched": 172,
+    "otu_only": 18,
+    "metadata_only": 0,
+    "matched_groups": {
+      "Healthy": 86,
+      "Tumor": 86
+    },
+    "complete_pairs": 86,
+    "incomplete_pairs": 0
+  },
+  "counts": {
+    "features": 980,
+    "cells": 186200,
+    "zero_cells": 161431,
+    "total": 866583,
+    "matched_cells": 168560,
+    "matched_zero_cells": 145728,
+    "matched_total": 794081,
+    "matched_all_zero_features": 37
+  },
+  "taxonomy": {
+    "Family": {
+      "blank_features": 22,
+      "placeholder_features": 22,
+      "matched_counts_at_risk_of_drop": 50205
+    },
+    "Order": {
+      "blank_features": 11,
+      "placeholder_features": 2,
+      "matched_counts_at_risk_of_drop": 2226
+    }
+  },
+  "provenance": "metadata matched to MLRepo task.txt; OTU and taxonomy origin and data-use terms open"
+}
