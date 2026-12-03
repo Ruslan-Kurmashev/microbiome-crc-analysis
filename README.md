@@ -21,6 +21,10 @@ The new [scientific QC module](src/scientific_qc.py) implements count-conserving
 
 The [new exploratory pipeline](src/pipeline.py) runs input validation, paired scientific QC, five PCA scenarios, corrected group composition and paired-difference plots, and produces a versioned run manifest. It uses Python 3.12.3 and NumPy 2.2.6, with a separate pinned dependency file. See [run instructions and limitations](docs/REPRODUCIBILITY.md). CI verified 24/24 unit tests, real-input regression, nine valid SVGs per run, and 17 identical deterministic files from two full executions. See the [Phase 3 verification record](reports/phase3_verification.md) and [CI evidence](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957). Outputs are local only while provenance and data-use terms remain unresolved.
 
+## Quality documentation — Phase 4 (draft for owner review)
+
+The [academic QA case study](docs/quality/README.md) connects actual historical code gaps to corrective and preventive controls, FMEA-style risk estimates, requirements traceability, verification and change records. The [final quality assessment](reports/FINAL_QUALITY_ASSESSMENT.md) distinguishes verified technical results from open scientific release gates. This is retrospective, AI-assisted academic documentation, not a regulated QMS or a signed audit. Data disposition remains REVIEW.
+
 ## Dataset Overview
 
 - **tumorOTU.tsv** – OTU count matrix

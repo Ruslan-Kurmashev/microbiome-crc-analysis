@@ -41,6 +41,8 @@ jobs:
           python -c "import numpy; print('NumPy', numpy.__version__)"
       - name: Synthetic unit tests
         run: python -m unittest discover -s tests -v
+      - name: Quality dossier consistency
+        run: python -m src.verify_quality_dossier
       - name: Real-input regression
         run: python -m src.verify_baseline
       - name: Run full exploratory pipeline twice
