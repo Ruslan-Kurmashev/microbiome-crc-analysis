@@ -1,0 +1,4 @@
+# Preserve baseline input bytes across platforms for SHA-256 verification.
+tumorOTU.tsv -text
+tumorTax.csv -text
+tumorMetadata.tsv -text

@@ -19,10 +19,10 @@ python -m unittest discover -s tests -v
 python src/data_validation.py --output-dir qc_output/run_001
 ```
 
-Exit codes: 0 = PASS; 1 = FAIL; 2 = REVIEW. REVIEW is expected for the current historical inputs and is not an approval to proceed with a regulated analysis. A new output directory is required for every run. Do not commit the sample-level reconciliation file. Store it privately. No raw input is modified by this script.
+Exit codes: 0 = PASS; 1 = FAIL; 2 = REVIEW. REVIEW is expected for the current historical inputs and is not an approval to proceed with a regulated analysis. This fixed-baseline validator intentionally cannot produce PASS while provenance is open; closing that issue requires a documented policy/code review. A new output directory is required for every run. Do not commit the sample-level reconciliation file. Store it privately. No raw input is modified by this script.
 
 The manifest was generated from the exact baseline text supplied by the GitHub file API. Runtime verification uses raw file bytes; check line-ending settings if a checkout differs. Never simply regenerate a checksum to resolve a mismatch.
 
-Baseline aggregate findings are an independent inspection, not output of the Python validator or evidence of successful execution. Review the script and tests before release. Phase 2 will address aggregation, paired design and zero replacement; Phase 1 intentionally does not modify the scientific notebook.
+Baseline aggregate findings are an independent inspection, not output of the Python validator or evidence of successful execution. The exact committed Python source and tests were executed locally on synthetic fixtures; see [verification record](../reports/phase1_verification.md). A full real-input Python run remains open. Phase 2 will address aggregation, paired design and zero replacement; Phase 1 intentionally does not modify the scientific notebook.
 
 Reference: MHRA, Guidance on GxP data integrity (contextual learning reference only), https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity .

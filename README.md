@@ -1,12 +1,23 @@
 # Microbiome CRC Analysis
 
-This project explores the differences in gut microbiota composition between healthy individuals and patients diagnosed with colorectal cancer (CRC). Using real-world OTU, taxonomic, and metadata, we perform taxonomic aggregation, compositional data analysis (CLR transformation), distance metrics, and PCA to visualize microbiome patterns.
+This exploratory computational biology project examines microbiome composition in colorectal cancer (CRC) using OTU counts, taxonomic annotations and paired colon-biopsy task metadata. The metadata match the Kostic 2012 MLRepo task, which distinguishes tumour tissue from adjacent nonaffected tissue rather than independent healthy and cancer cohorts. The exact upstream count and taxonomy processing history remains open. The historical notebook is retained unchanged for traceability.
+
+## Quality improvement — Phase 1 (under review)
+
+The input-integrity layer checks file fingerprints, data schemas, identifiers, count values, sample reconciliation and pairing. It also reports taxonomy completeness and all-zero features. This is an academic QA exercise, not GxP certification.
+
+- [Data provenance](docs/DATA_PROVENANCE.md)
+- [Quality control plan and run instructions](docs/QUALITY_CONTROL_PLAN.md)
+- [Baseline aggregate findings](reports/baseline_qc.json)
+- [Verification record](reports/phase1_verification.md)
+
+**Current disposition: REVIEW.** The original scientific notebook has not yet been corrected or rerun. Do not treat the exploratory findings as validated clinical conclusions.
 
 ## Dataset Overview
 
 - **tumorOTU.tsv** – OTU count matrix
 - **tumorTax.csv** – taxonomic annotation (Order & Family)
-- **tumorMetadata.tsv** – group label (Healthy vs Tumor)
+- **tumorMetadata.tsv** – tissue-group labels and pairing key (ControlVar)
 
 ## Methods
 
@@ -18,14 +29,16 @@ This project explores the differences in gut microbiota composition between heal
 
 ## Structure
 
-- `data/` – raw input datasets
-- `notebooks/` – main Jupyter analysis
+- `tumorOTU.tsv`, `tumorTax.csv`, `tumorMetadata.tsv` – historical input tables at repository root (OTU file is CSV despite its extension)
+- `microbiome_crc_analysis.ipynb` – historical Jupyter analysis
+- `src/`, `tests/`, `docs/`, `reports/` – phase 1 QA code, tests, documentation and aggregate reports
+- `data_manifest.sha256` – baseline input fingerprints
 - `requirements.txt` – Python dependencies
 - `LICENSE` – MIT
 
 ## Tools Used
 
-- Python 3.10
+- Historical environment: Python 3.10 listed in original README; notebook records Python 3.13.3. Reproducible environment still to be established. Phase 1 validator tested using Python 3.13.5.
 - pandas, numpy, seaborn, matplotlib
 - scikit-learn for PCA
 

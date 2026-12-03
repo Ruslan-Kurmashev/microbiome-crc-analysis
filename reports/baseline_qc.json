@@ -37,5 +37,5 @@
       "matched_counts_at_risk_of_drop": 2226
     }
   },
-  "provenance": "metadata matched to MLRepo task.txt; OTU and taxonomy origin and data-use terms open"
+  "provenance": "metadata matches MLRepo task.txt; all 190 sample IDs match mapping-orig.txt; 311/980 local count vectors match Greengenes and 280/980 match RefSeq over aligned sample IDs; exact OTU/taxonomy origin and data-use terms remain open"
 }
