@@ -1,4 +1,4 @@
-"""Reproducible exploratory pipeline; input disposition remains REVIEW."""
+"""Reproducible exploratory pipeline with separate execution and data status."""
 import argparse
 import csv
 import hashlib
@@ -172,17 +172,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=ROOT)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--allow-review', action='store_true')
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument('--exploratory', action='store_true', help='Run the bounded academic analysis')
+    mode.add_argument('--allow-review', action='store_true', help='Legacy option; success returns exit 2')
     args = parser.parse_args()
-    if not args.allow_review:
-        parser.error('Explicit --allow-review is required for exploratory analysis')
     try:
         summary = run_pipeline(args.root, args.output_dir)
         print(json.dumps({'technical_execution': 'PASS', 'data_disposition': 'REVIEW',
                           'complete_pairs': summary['complete_pairs'],
                           'counts_before_aggregation': summary['counts_before_aggregation'],
                           'pca': summary['pca']}, indent=2, allow_nan=False))
-        return 2
+        return 2 if args.allow_review else 0
     except (OSError, ValueError, csv.Error, np.linalg.LinAlgError) as exc:
         print(json.dumps({'technical_execution': 'FAIL', 'reason': str(exc)}), file=sys.stderr)
         return 1

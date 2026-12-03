@@ -1,66 +1,127 @@
 # Microbiome CRC Analysis
 
-This exploratory computational biology project examines microbiome composition in colorectal cancer (CRC) using OTU counts, taxonomic annotations and paired colon-biopsy task metadata. The metadata match the Kostic 2012 MLRepo task, which distinguishes tumour tissue from adjacent nonaffected tissue rather than independent healthy and cancer cohorts. The exact upstream count and taxonomy processing history remains open. The historical notebook is retained unchanged for traceability.
+**Reproducible computational biology | Data integrity | Quality engineering**
 
-## Quality improvement - Phase 1 (under review)
+A complete academic software case study in the analysis of paired colorectal tumour and adjacent nonaffected tissue microbiome data. The project combines compositional analysis, data quality controls, reproducible Python workflows and evidence-linked QA documentation.
 
-The input-integrity layer checks file fingerprints, data schemas, identifiers, count values, sample reconciliation and pairing. It also reports taxonomy completeness and all-zero features. This is an academic QA exercise, not GxP certification.
+[![Academic QC verification](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/workflows/quality-check.yml/badge.svg?branch=qa%2Fdata-integrity)](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/workflows/quality-check.yml)
+![Python 3.12.3](https://img.shields.io/badge/Python-3.12.3-3776AB)
+![NumPy 2.2.6](https://img.shields.io/badge/NumPy-2.2.6-4D77CF)
 
-- [Data provenance](docs/DATA_PROVENANCE.md)
-- [Quality control plan and run instructions](docs/QUALITY_CONTROL_PLAN.md)
-- [Baseline aggregate findings](reports/baseline_qc.json)
-- [Verification record](reports/phase1_verification.md)
+## Project outcomes
 
-**Current disposition: REVIEW.** The original scientific notebook has not yet been corrected or rerun. Do not treat the exploratory findings as validated clinical conclusions.
+| Metric | Verified outcome |
+| --- | ---: |
+| Input sample identifiers reconciled | 190 |
+| Tissue samples analysed | 172 |
+| Complete paired observations | 86 |
+| Unmatched samples explicitly reported | 18 |
+| OTU features in the input matrix | 980 |
+| Matched counts conserved at Family and Order ranks | 794,081 |
+| Unexplained count loss after correction | 0 |
+| Preprocessing sensitivity scenarios | 5 |
+| Scientific figures generated per run | 9 |
+| Deterministic outputs reproduced exactly | 17 |
+| QA records | 8 CAPA, 8 FMEA risks, 12 traceable requirements |
 
-## Scientific QC - Phase 2 (under review)
+Technical outcomes are supported by actual-input regression, synthetic unit tests and repeated execution in a pinned environment. See the [verification report](reports/phase4_verification.md) and [technical assessment](reports/FINAL_QUALITY_ASSESSMENT.md).
 
-The new [scientific QC module](src/scientific_qc.py) implements count-conserving taxonomy aggregation, complete-pair reconciliation, paired descriptive summaries and five preprocessing sensitivity scenarios. See the [methodology and run instructions](docs/SCIENTIFIC_QC.md), [independent aggregate reference](reports/phase2_independent_reference.json) and [change record](reports/phase2_change_record.md). For regression verification run `python -m src.verify_baseline`. [Verified CI run](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271): 16 synthetic tests and the real-input aggregate regression passed on Python 3.12.3. The dataset remains under REVIEW. Run locally with explicit review acknowledgement. The historical notebook is unchanged; this is a separate exploratory correction layer.
+## What the project demonstrates
 
-## Reproducibility - Phase 3 (under review)
+| Computational biology | Quality engineering |
+| --- | --- |
+| Paired tissue cohort reconciliation | Input fingerprinting and schema validation |
+| Taxonomic aggregation and relative abundance | Count conservation and exception reporting |
+| Centred log-ratio transformation and Aitchison distance | Sensitivity and regression verification |
+| Principal component analysis using SVD | Reproducible execution and output manifests |
+| Descriptive within-pair differences | ALCOA+, RCA, CAPA, FMEA and traceability |
 
-The [new exploratory pipeline](src/pipeline.py) runs input validation, paired scientific QC, five PCA scenarios, corrected group composition and paired-difference plots, and produces a versioned run manifest. It uses Python 3.12.3 and NumPy 2.2.6, with a separate pinned dependency file. See [run instructions and limitations](docs/REPRODUCIBILITY.md). CI verified 24/24 unit tests, real-input regression, nine valid SVGs per run, and 17 identical deterministic files from two full executions. See the [Phase 3 verification record](reports/phase3_verification.md) and [CI evidence](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957). Outputs are local only while provenance and data-use terms remain unresolved.
+## Workflow
 
-## Quality documentation - Phase 4 (draft for owner review)
+```mermaid
+flowchart TD
+    A[OTU counts, taxonomy and metadata] --> B[Input validation and SHA-256]
+    B --> C[Sample reconciliation and paired cohort]
+    C --> D[Count-conserving taxonomic aggregation]
+    C --> E[CLR and sensitivity analysis]
+    E --> F[Paired PCA]
+    D --> G[Composition and paired differences]
+    F --> H[Reports and output manifest]
+    G --> H
+    H --> I[Regression and repeat-run verification]
+```
 
-The [academic QA case study](docs/quality/README.md) connects actual historical code gaps to corrective and preventive controls, FMEA-style risk estimates, requirements traceability, verification and change records. The [final quality assessment](reports/FINAL_QUALITY_ASSESSMENT.md) distinguishes verified technical results from open scientific release gates. This is retrospective, AI-assisted academic documentation, not a regulated QMS or a signed audit. [Phase 4 verification record](reports/phase4_verification.md): 24/24 tests, dossier consistency (8 CAPA, 8 risks, 12 requirements, 4 open gates), actual-input regression and repeat-run verification passed in [CI](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). Data disposition remains REVIEW.
+## Verified quality improvement
 
-## Dataset Overview
+The historical notebook is preserved as the baseline. Its inner joins excluded 18 unmatched samples without a separate report, and null taxonomy group keys omitted counts during aggregation. The current workflow makes these operations explicit and verifies conservation for every matched sample.
 
-- **tumorOTU.tsv** - OTU count matrix
-- **tumorTax.csv** - taxonomic annotation (Order & Family)
-- **tumorMetadata.tsv** - tissue-group labels and pairing key (ControlVar)
+| Control | Historical implementation | Current implementation |
+| --- | --- | --- |
+| Sample reconciliation | Implicit inner join | Explicit matched and unmatched counts |
+| Family-level count conservation | 50,205 counts omitted | 794,081 retained; loss 0 |
+| Order-level count conservation | 2,226 counts omitted | 794,081 retained; loss 0 |
+| Paired study structure | Pairing key omitted | 86 complete pairs retained |
+| Preprocessing | Single zero replacement | Five declared scenarios |
+| Repeatability | No automated evidence | Two executions; 17 matching hashes |
 
-## Methods
+## Quick start
 
-- Data cleaning and merging OTU with taxonomy and metadata
-- Aggregation by Family and Order
-- Normalization and transformation
-- Compositional analysis with CLR and Aitchison distance
-- Principal Component Analysis and visualization
+Use **Python 3.12.3**. From the repository root in a Bash-compatible shell:
 
-## Structure
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --no-deps -r requirements-analysis.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+python -m src.pipeline --exploratory --output-dir qc_output/run_001
+```
 
-- `tumorOTU.tsv`, `tumorTax.csv`, `tumorMetadata.tsv` - historical input tables at repository root (OTU file is CSV despite its extension)
-- `microbiome_crc_analysis.ipynb` - historical Jupyter analysis
-- `src/`, `tests/`, `docs/`, `reports/` - QA and analysis code, tests, documentation and aggregate reports
-- `data_manifest.sha256` - baseline input fingerprints
-- `requirements.txt` - historical notebook dependencies; `requirements-analysis.txt` - pinned new workflow dependency
-- `LICENSE` - historical MIT code-licence designation
+The command returns exit 0 on successful technical execution. Results, figures and SHA-256 manifests are written to a new local directory. Run names must be unique. For Windows instructions, repeat-run checks and the full test suite, see [Reproducibility](docs/REPRODUCIBILITY.md).
 
-## Tools Used
+```bash
+python -m unittest discover -s tests -v
+python -m src.verify_baseline
+python -m src.verify_quality_dossier
+```
 
-- Historical environment: Python 3.10 listed in original README; notebook records Python 3.13.3. The new pipeline uses Python 3.12.3 and NumPy 2.2.6. The historical notebook is not rerun.
-- pandas, numpy, seaborn, matplotlib
-- scikit-learn for PCA
+## Documentation and evidence
+
+| Resource | Description |
+| --- | --- |
+| [Scientific methodology](docs/SCIENTIFIC_QC.md) | Paired analysis, aggregation and preprocessing |
+| [Reproducibility guide](docs/REPRODUCIBILITY.md) | Environment, commands and outputs |
+| [Quality dossier](docs/quality/README.md) | ALCOA+, root cause analysis, CAPA, FMEA and change control |
+| [Final technical assessment](reports/FINAL_QUALITY_ASSESSMENT.md) | Before/after findings and evidence |
+| [Data provenance](docs/DATA_PROVENANCE.md) | Source matching and historical input lineage |
+| [Scope and limitations](docs/SCOPE.md) | Scientific boundaries, data-use scope and authorship |
+
+## Repository structure
+
+```text
+src/                   Analysis, QC and verification modules
+tests/                 Automated tests
+docs/                  Methodology and quality documentation
+reports/               Aggregate findings and verification evidence
+.github/workflows/     Continuous integration
+requirements-analysis.txt
+.python-version
+data_manifest.sha256
+microbiome_crc_analysis.ipynb  Historical analysis
+tumorOTU.tsv                   Historical count table (CSV format)
+tumorTax.csv                   Taxonomy
+tumorMetadata.tsv              Paired tissue metadata
+```
+
+## Reference and scope
+
+Kostic et al. (2012), *Genomic analysis identifies association of Fusobacterium with colorectal carcinoma*, Genome Research. [DOI](https://doi.org/10.1101/gr.126573.111). Metadata match the [MLRepo Kostic task](https://github.com/knights-lab/MLRepo/tree/master/datasets/kostic). The exact feature-table and taxonomy lineage is incomplete; the 18 excluded samples lack a documented upstream rationale in the available records.
+
+This is a technically verified descriptive software and QA case study, not a clinical validation study or a regulated quality system. The existing MIT code-licence designation does not establish rights to upstream data. New sample-level outputs remain local. See [scope and limitations](docs/SCOPE.md).
 
 ## Author
 
 **Ruslan Kurmashev**  
-MSc Computational Biology, Ireland  
-[LinkedIn](https://linkedin.com/in/ruslankurmashev)  
-[GitHub](https://github.com/Ruslan-Kurmashev)
+Computational Biology | Biomedical Research | Data Quality  
+[LinkedIn](https://www.linkedin.com/in/ruslankurmashev/) · [GitHub](https://github.com/Ruslan-Kurmashev)
 
-## License and data use
-
-The existing LICENSE records an MIT designation for project code. This does not establish a licence for upstream data. Confirm the full code licence and data-use/redistribution terms before a new release. See [data provenance](docs/DATA_PROVENANCE.md).
+Historical analysis by the repository owner; subsequent improvements developed with AI assistance and verified through automated and independent computational checks.

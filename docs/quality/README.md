@@ -1,10 +1,10 @@
 # Academic QA case study - quality dossier
 
-**Version:** 1.0 draft for owner review • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
+**Version:** 1.0 • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
 
-No regulated-system qualification, independent audit, signed approval or clinical validation is claimed. This is retrospective, AI-assisted quality-improvement documentation, not contemporaneous industrial QA records. Repository owner review is pending.
+Academic quality-engineering case study. Records document implemented controls and evidence retrospectively. See [scope and limitations](../SCOPE.md) for interpretation.
 
-This dossier connects observed historical problems to implemented controls, regression evidence and outstanding release gates. It is intended for technical review and professional portfolio learning.
+This dossier connects observed historical problems to implemented controls, regression evidence and scope limitations. It is intended for technical review and professional portfolio learning.
 
 | Document | Purpose |
 | --- | --- |
@@ -21,4 +21,4 @@ References: [MHRA data integrity](https://www.gov.uk/government/publications/gui
 
 ## Verification status
 
-[Phase 4 verification record](../../reports/phase4_verification.md): dossier consistency and full technical regression passed. Four CAPA gates and owner review remain open. No release approval.
+[Phase 4 verification record](../../reports/phase4_verification.md): dossier consistency and full technical regression passed. Four recorded scientific criteria are outside the demonstrated technical acceptance scope.

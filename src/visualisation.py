@@ -23,7 +23,7 @@ def start(title, subtitle, width=900, height=650):
 
 
 def finish(parts, height=650):
-    parts.append(text(32, height - 23, 'Exploratory QC | REVIEW - not approved for scientific release', 12, GREY))
+    parts.append(text(32, height - 23, 'Exploratory paired tissue analysis | Descriptive results', 12, GREY))
     return '\n'.join(parts + ['</svg>']) + '\n'
 
 

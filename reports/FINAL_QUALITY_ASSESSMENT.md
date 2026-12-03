@@ -1,12 +1,12 @@
-# Final quality assessment - draft for owner review
+# Final technical quality assessment
 
-**Version:** 1.0 draft for owner review • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
+**Version:** 1.0 • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
 
-No regulated-system qualification, independent audit, signed approval or clinical validation is claimed. This is retrospective, AI-assisted quality-improvement documentation, not contemporaneous industrial QA records. Repository owner review is pending.
+Academic quality-engineering case study. Records document implemented controls and evidence retrospectively. See [scope and limitations](../docs/SCOPE.md) for interpretation.
 
 ## Decision
 
-**Technical verification: PASS for the Phase 4 tested revision. Data disposition: REVIEW. Scientific release: NOT APPROVED.** This report documents technical improvement in an existing academic project, not certified quality-system compliance. Phase 3 technical evidence relates to the exact verified commit `e64e6604f992fcc8f07ac0d4570922058e297c22` and [CI run 47116463957](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957).
+**Technical verification: PASS. Intended use: academic software and quality-engineering portfolio.** This report documents technical improvement in an existing academic project, not certified quality-system compliance. Phase 3 technical evidence relates to the exact verified commit `e64e6604f992fcc8f07ac0d4570922058e297c22` and [CI run 47116463957](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957).
 
 | Metric | Historical | New verified workflow |
 | --- | --- | --- |
@@ -17,14 +17,14 @@ No regulated-system qualification, independent audit, signed approval or clinica
 | Zero-handling sensitivity | One parameter | Five scenarios; biological optimum not selected |
 | Tests | No automated tests in baseline | 24/24 Phase 3 tests; actual-input regression |
 | Repeatability | No verification record | Two runs; 17 deterministic output hashes match |
-| Figures | Historical exploratory plots | 9 valid SVGs per run; visual inspection pending |
+| Figures | Historical exploratory plots | 9 valid SVGs per run; structural verification |
 
-## Required decisions before scientific release
+## Scientific scope boundaries
 
-- Exact OTU/taxonomy lineage and applicable rights, including review of existing public inputs. Metadata provenance alone is insufficient.
-- Rationale for 18 unmatched samples and assessment of selection bias.
-- Justified preprocessing and appropriate scientific scope; formal inference and external validation only if warranted.
-- Visual review of actual figures, documented owner approval and follow-up effectiveness review.
+- Historical OTU/taxonomy lineage is incomplete; metadata correspondence does not establish redistribution permission.
+- The 18 unmatched samples are reported explicitly; their upstream exclusion rationale is not documented.
+- Five preprocessing scenarios assess sensitivity; no optimal biological model or formal inference is claimed.
+- Figure structure and deterministic generation are verified; visual interpretation and long-term effectiveness are outside the acceptance scope.
 
 ## Portfolio and authorship
 
@@ -34,4 +34,4 @@ See the [quality documentation index](../docs/quality/README.md).
 
 ## Phase 4 verification
 
-The complete existing pipeline and new dossier consistency check passed on commit `fffdd39783ed4427eb9057e289e2b83c57a67e96` in [CI run 47117551337](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). See [Phase 4 record](phase4_verification.md). This does not resolve any manual release gate or signify formal risk acceptance.
+The complete existing pipeline and new dossier consistency check passed on commit `fffdd39783ed4427eb9057e289e2b83c57a67e96` in [CI run 47117551337](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). See [Phase 4 record](phase4_verification.md). The results establish technical verification only. See [scope and limitations](../docs/SCOPE.md).

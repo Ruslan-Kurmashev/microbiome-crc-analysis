@@ -1,6 +1,6 @@
-# Phase 2 - Scientific quality control
+# Scientific quality control
 
-Status: REVIEW. The historical notebook is preserved. The new standard-library module is an exploratory quality-control workflow, not a validated diagnostic tool or GxP system.
+The standard-library module implements the scientific QC controls for the descriptive analysis. The historical notebook is preserved as the baseline.
 
 ## Corrections
 
@@ -9,17 +9,17 @@ Status: REVIEW. The historical notebook is preserved. The new standard-library m
 3. Compute paired descriptive differences (tumour minus nonaffected relative abundance), with mean, median and direction counts. These are exploratory compositional summaries; no independent-sample test, inferential p-values, biomarker claims, or causal interpretation.
 4. Calculate CLR and Euclidean (Aitchison) distance for five predefined preprocessing scenarios. Replace zeros only with 1e-6 (historical), 0.5 or 1. Compare 0.5 with all-zero features removed and with a 5% minimum prevalence filter. Positive counts are unchanged. Report retained features, mean distance, mean within-pair distance and Pearson correlation of the upper-triangle distance vector against the historical scenario. Pearson is descriptive; absolute distances across different feature dimensions are not directly comparable. None of these alternatives is endorsed as the optimal biological zero-handling method. Multiplicative replacement and model-based methods remain future work.
 
-## Run
+## Run the standalone control module
 
-From the repository root using Python 3.10+:
+Use the [pinned environment](REPRODUCIBILITY.md) for the full test suite. For routine analysis, use the unified pipeline documented there. The standalone Phase 2 command retains its historical exit-code convention:
 
     python -m unittest discover -s tests -v
     python -m src.scientific_qc --allow-review --output-dir qc_output/phase2_run_001
 
 Exit 2 is expected and intentionally means REVIEW, not PASS. Exit 1 indicates an execution/validation failure. The explicit --allow-review flag authorises exploratory calculation only. Outputs stay in the ignored local folder; do not commit individual results or new data derivatives while data-use terms remain unresolved.
 
-The source hashes, input fingerprints and UTC run time are recorded in the aggregate output. The original notebook, figures and dependencies are unchanged; PCA rerun and pinned analysis environment remain separate work.
+The source hashes, input fingerprints and UTC run time are recorded in the aggregate output. The historical notebook, figures and dependencies are unchanged. The separate current pipeline includes five PCA scenarios and a pinned environment.
 
 ## Verification evidence
 
-[GitHub Actions run 47114826271](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271) confirmed all 16 unit tests and the real-input regression on the committed implementation. The full scientific notebook has not yet been rerun. See [change and verification record](../reports/phase2_change_record.md).
+[GitHub Actions run 47114826271](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271) confirmed all 16 unit tests and the real-input regression on the committed implementation. The current pipeline replaces the historical notebook for reproducible execution. See [change and verification record](../reports/phase2_change_record.md).

@@ -2,18 +2,35 @@ import json
 import hashlib
 import tempfile
 import unittest
+from unittest.mock import patch
+from contextlib import redirect_stdout, redirect_stderr
+from io import StringIO
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import numpy as np
 from src.data_validation import ValidationError
-from src.pipeline import pca
+from src.pipeline import pca, main
 from src.visualisation import pca_svg, composition_svg, paired_difference_svg
 from src.scientific_qc import paired_summary
 from src.verify_reproducibility import compare_runs, validate_pipeline_outputs
 
 
 class ReproducibilityTests(unittest.TestCase):
+    def test_exploratory_cli_success_and_legacy_exit(self):
+        result = {'complete_pairs': 1, 'counts_before_aggregation': 10, 'pca': {}}
+        for option, expected in (('--exploratory', 0), ('--allow-review', 2)):
+            with patch('sys.argv', ['pipeline', option, '--output-dir', 'qc_output/test']), \
+                 patch('src.pipeline.run_pipeline', return_value=result), redirect_stdout(StringIO()) as out:
+                self.assertEqual(main(), expected)
+                self.assertEqual(json.loads(out.getvalue())['data_disposition'], 'REVIEW')
+
+    def test_exploratory_cli_requires_explicit_scope(self):
+        with patch('sys.argv', ['pipeline', '--output-dir', 'qc_output/test']), redirect_stderr(StringIO()):
+            with self.assertRaises(SystemExit) as exc:
+                main()
+            self.assertEqual(exc.exception.code, 2)
+
     def test_pca_known_variance(self):
         scores, ratios, separated = pca([[3,0],[-3,0],[0,1],[0,-1]])
         np.testing.assert_allclose(ratios, [.9,.1])

@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - qa/data-integrity
+      - main
   pull_request:
     branches:
       - main
@@ -49,9 +50,7 @@ jobs:
         shell: bash
         run: |
           for name in ci_run_a ci_run_b; do
-            status=0
-            python -m src.pipeline --allow-review --output-dir "qc_output/$name" || status=$?
-            test "$status" -eq 2
+            python -m src.pipeline --exploratory --output-dir "qc_output/$name"
           done
       - name: Compare deterministic outputs
         run: python -m src.verify_reproducibility qc_output/ci_run_a qc_output/ci_run_b

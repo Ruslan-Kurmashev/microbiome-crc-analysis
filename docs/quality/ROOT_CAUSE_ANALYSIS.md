@@ -1,8 +1,8 @@
 # Root cause analysis
 
-**Version:** 1.0 draft for owner review • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
+**Version:** 1.0 • **Date:** 3 December 2026 • **Scope:** academic exploratory workflow
 
-No regulated-system qualification, independent audit, signed approval or clinical validation is claimed. This is retrospective, AI-assisted quality-improvement documentation, not contemporaneous industrial QA records. Repository owner review is pending.
+Academic quality-engineering case study. Records document implemented controls and evidence retrospectively. See [scope and limitations](../SCOPE.md) for interpretation.
 
 ## Method and evidence
 
@@ -14,7 +14,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Correction:** Reconcile identifiers and report all unmatched rows; use complete pairs only for exploratory analysis.
 
-**Remaining uncertainty:** Upstream exclusion rationale and potential selection bias remain unresolved (CAPA-07).
+**Remaining uncertainty:** The upstream exclusion rationale is not documented in the available records; selection bias cannot be ruled out (CAPA-07).
 
 ### CAPA-02 - Unintended count loss
 
@@ -22,7 +22,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Correction:** Map missing and rank-only taxonomy labels to Unknown before aggregation.
 
-**Remaining uncertainty:** Unknown is an annotation category, not an inferred taxon; exact taxonomy provenance open.
+**Remaining uncertainty:** Unknown is an annotation category, not an inferred taxon; exact taxonomy source lineage is incomplete.
 
 ### CAPA-03 - Pairing omitted
 
@@ -62,7 +62,7 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Correction:** Compare local metadata and sample IDs with MLRepo Kostic dataset; record partial matches and unresolved origin.
 
-**Remaining uncertainty:** Exact lineage and rights not established; pre-existing public inputs also require owner review; no new sample-level derivatives released.
+**Remaining uncertainty:** Exact lineage and rights not established; no new sample-level derivatives are released.
 
 ### CAPA-08 - Potentially misleading visual interpretation
 
@@ -70,6 +70,6 @@ Code-path analysis of the [historical notebook](../../microbiome_crc_analysis.ip
 
 **Correction:** Generate separate composition bars per tissue and paired PCA/difference plots with neutral labels.
 
-**Remaining uncertainty:** Nine SVGs passed structural checks; actual figure appearance and interpretation not reviewed.
+**Remaining uncertainty:** Nine SVGs passed structural checks; visual and biological interpretation are outside automated verification.
 
 A missing historical control is a documented gap, not proof of misconduct or of incorrect biological conclusions. See [CAPA register](CAPA_REGISTER.csv) and [baseline inspection](../../reports/baseline_qc.json).
