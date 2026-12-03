@@ -18,3 +18,7 @@ This dossier connects observed historical problems to implemented controls, regr
 | [Final quality assessment](../../reports/FINAL_QUALITY_ASSESSMENT.md) | Technical disposition and release limitations |
 
 References: [MHRA data integrity](https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity), [EMA ICH Q9(R1)](https://www.ema.europa.eu/en/scientific-guidelines/ich-q9-quality-risk-management), [EMA ICH Q10](https://www.ema.europa.eu/en/scientific-guidelines/ich-q10-pharmaceutical-quality-system). These sources inform the conceptual exercise; their regulatory applicability is not claimed. FMEA scores, requirements and risk gates are project-specific decisions.
+
+## Verification status
+
+[Phase 4 verification record](../../reports/phase4_verification.md): dossier consistency and full technical regression passed. Four CAPA gates and owner review remain open. No release approval.

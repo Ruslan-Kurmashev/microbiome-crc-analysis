@@ -6,7 +6,7 @@ No regulated-system qualification, independent audit, signed approval or clinica
 
 ## Decision
 
-**Technical verification: PASS for the Phase 3 implementation. Data disposition: REVIEW. Scientific release: NOT APPROVED.** This report documents technical improvement in an existing academic project, not certified quality-system compliance. Current technical evidence relates to the exact verified commit `e64e6604f992fcc8f07ac0d4570922058e297c22` and [CI run 47116463957](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957).
+**Technical verification: PASS for the Phase 4 tested revision. Data disposition: REVIEW. Scientific release: NOT APPROVED.** This report documents technical improvement in an existing academic project, not certified quality-system compliance. Phase 3 technical evidence relates to the exact verified commit `e64e6604f992fcc8f07ac0d4570922058e297c22` and [CI run 47116463957](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957).
 
 | Metric | Historical | New verified workflow |
 | --- | --- | --- |
@@ -31,3 +31,7 @@ No regulated-system qualification, independent audit, signed approval or clinica
 The original analysis is the owner's historical academic project. Modernisation and documentation were developed with AI assistance in conversation, with programmatic and CI verification. No independent professional audit, employer CAPA experience or formal regulated validation is asserted. The owner should review and understand the code and methods before describing personal contributions. No signatures are represented. This report is not permission to redistribute inputs or derived sample-level data.
 
 See the [quality documentation index](../docs/quality/README.md).
+
+## Phase 4 verification
+
+The complete existing pipeline and new dossier consistency check passed on commit `fffdd39783ed4427eb9057e289e2b83c57a67e96` in [CI run 47117551337](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). See [Phase 4 record](phase4_verification.md). This does not resolve any manual release gate or signify formal risk acceptance.

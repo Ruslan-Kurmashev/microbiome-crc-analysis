@@ -23,7 +23,7 @@ The [new exploratory pipeline](src/pipeline.py) runs input validation, paired sc
 
 ## Quality documentation — Phase 4 (draft for owner review)
 
-The [academic QA case study](docs/quality/README.md) connects actual historical code gaps to corrective and preventive controls, FMEA-style risk estimates, requirements traceability, verification and change records. The [final quality assessment](reports/FINAL_QUALITY_ASSESSMENT.md) distinguishes verified technical results from open scientific release gates. This is retrospective, AI-assisted academic documentation, not a regulated QMS or a signed audit. Data disposition remains REVIEW.
+The [academic QA case study](docs/quality/README.md) connects actual historical code gaps to corrective and preventive controls, FMEA-style risk estimates, requirements traceability, verification and change records. The [final quality assessment](reports/FINAL_QUALITY_ASSESSMENT.md) distinguishes verified technical results from open scientific release gates. This is retrospective, AI-assisted academic documentation, not a regulated QMS or a signed audit. [Phase 4 verification record](reports/phase4_verification.md): 24/24 tests, dossier consistency (8 CAPA, 8 risks, 12 requirements, 4 open gates), actual-input regression and repeat-run verification passed in [CI](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47117551337). Data disposition remains REVIEW.
 
 ## Dataset Overview
 
