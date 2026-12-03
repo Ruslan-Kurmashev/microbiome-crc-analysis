@@ -13,6 +13,10 @@ The input-integrity layer checks file fingerprints, data schemas, identifiers, c
 
 **Current disposition: REVIEW.** The original scientific notebook has not yet been corrected or rerun. Do not treat the exploratory findings as validated clinical conclusions.
 
+## Scientific QC — Phase 2 (under review)
+
+The new [scientific QC module](src/scientific_qc.py) implements count-conserving taxonomy aggregation, complete-pair reconciliation, paired descriptive summaries and five preprocessing sensitivity scenarios. See the [methodology and run instructions](docs/SCIENTIFIC_QC.md). Run locally with explicit review acknowledgement. The historical notebook is unchanged; this is a separate exploratory correction layer.
+
 ## Dataset Overview
 
 - **tumorOTU.tsv** – OTU count matrix
