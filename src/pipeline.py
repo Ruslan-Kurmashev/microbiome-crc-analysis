@@ -7,7 +7,6 @@ import math
 import os
 import platform
 import sys
-import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -90,7 +89,7 @@ def run_pipeline(root, output_dir):
     if len(matrix) != pairs * 2:
         raise ValidationError('Pair ordering did not reconcile')
     output_dir.parent.mkdir(parents=True, exist_ok=True)
-    # Reserve the destination atomically. Stage results privately; a failure is
+    # Reserve the destination atomically. Keep results local; a failure is
     # marked rather than overwriting a previous run.
     output_dir.mkdir(exist_ok=False)
     try:

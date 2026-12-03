@@ -27,7 +27,7 @@ Use exactly Python 3.12.3. On PowerShell set each environment variable with $env
 
 ## Run evidence
 
-Each run uses a new directory within qc_output (gitignored). It contains input/scientific QC JSON, sample reconciliation CSV, paired descriptive summaries, five PCA SVGs and corresponding coordinates, two composition SVGs, two paired difference SVGs, analysis summary and a SHA-256 output manifest. The manifest records input and source hashes, UTC run time, environment and thread settings. A failed run is marked incomplete. Repeated-run verification checks every file against its manifest and compares deterministic outputs exactly; time-bearing QC reports and run manifests intentionally differ.
+Each run uses a new directory within qc_output (gitignored). It contains input/scientific QC JSON, sample reconciliation CSV, paired descriptive summaries, five PCA SVGs and corresponding coordinates, two composition SVGs, two paired difference SVGs, analysis summary and a SHA-256 output manifest. The manifest records input and source hashes, UTC run time, environment and thread settings. A failed run is marked incomplete. Repeated-run verification checks every file against its manifest, requires the complete declared output inventory, validates all SVG documents and paired CSV row counts, and compares deterministic outputs exactly; time-bearing QC reports and run manifests intentionally differ.
 
 Do not publish individual coordinates, sample identifiers or new data derivatives while data-use terms remain unresolved. CI generates figures and CSVs in ephemeral runner storage, verifies them and removes them; only aggregate verification is logged. Review figures locally before scientific dissemination.
 

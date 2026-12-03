@@ -10,7 +10,7 @@ from src.data_validation import ValidationError
 from src.pipeline import pca
 from src.visualisation import pca_svg, composition_svg, paired_difference_svg
 from src.scientific_qc import paired_summary
-from src.verify_reproducibility import compare_runs
+from src.verify_reproducibility import compare_runs, validate_pipeline_outputs
 
 
 class ReproducibilityTests(unittest.TestCase):
@@ -46,6 +46,13 @@ class ReproducibilityTests(unittest.TestCase):
                     paired_difference_svg(names,matrix,paired_summary(names,matrix),'Family')):
             self.assertIn('A&amp;B',svg)
             ET.fromstring(svg)
+
+    def test_incomplete_pipeline_inventory(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d)
+            (path/'run_manifest.json').write_text(json.dumps({'output_sha256': {}, 'deterministic_outputs': []}))
+            with self.assertRaisesRegex(ValueError, 'Missing or unexpected'):
+                validate_pipeline_outputs(path)
 
     def test_compare_run_hashes(self):
         with tempfile.TemporaryDirectory() as d:
