@@ -34,7 +34,7 @@ The input-integrity layer checks file fingerprints, data schemas, identifiers, c
 - `src/`, `tests/`, `docs/`, `reports/` – phase 1 QA code, tests, documentation and aggregate reports
 - `data_manifest.sha256` – baseline input fingerprints
 - `requirements.txt` – Python dependencies
-- `LICENSE` – MIT
+- `LICENSE` – historical MIT code-licence designation
 
 ## Tools Used
 
@@ -49,6 +49,6 @@ MSc Computational Biology, Ireland
 [LinkedIn](https://linkedin.com/in/ruslankurmashev)  
 [GitHub](https://github.com/Ruslan-Kurmashev)
 
-## License
+## License and data use
 
-MIT License
+The existing LICENSE records an MIT designation for project code. This does not establish a licence for upstream data. Confirm the full code licence and data-use/redistribution terms before a new release. See [data provenance](docs/DATA_PROVENANCE.md).
