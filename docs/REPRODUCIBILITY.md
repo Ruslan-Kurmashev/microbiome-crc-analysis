@@ -32,3 +32,7 @@ Each run uses a new directory within qc_output (gitignored). It contains input/s
 Do not publish individual coordinates, sample identifiers or new data derivatives while data-use terms remain unresolved. CI generates figures and CSVs in ephemeral runner storage, verifies them and removes them; only aggregate verification is logged. Review figures locally before scientific dissemination.
 
 The CI workflow checks synthetic fixtures, actual-input regression, two full runs and repeated-output SHA-256 equality. See GitHub Actions for the actual status; a successful CI result does not change data disposition from REVIEW.
+
+## Observed verification
+
+[Phase 3 verification record](../reports/phase3_verification.md) documents the successful strengthened CI run, its aggregate outcomes and remaining limitations.

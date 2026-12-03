@@ -19,7 +19,7 @@ The new [scientific QC module](src/scientific_qc.py) implements count-conserving
 
 ## Reproducibility — Phase 3 (under review)
 
-The [new exploratory pipeline](src/pipeline.py) runs input validation, paired scientific QC, five PCA scenarios, corrected group composition and paired-difference plots, and produces a versioned run manifest. It uses Python 3.12.3 and NumPy 2.2.6, with a separate pinned dependency file. See [run instructions and limitations](docs/REPRODUCIBILITY.md). CI checks two complete runs for deterministic output equality. Outputs are local only while provenance and data-use terms remain unresolved.
+The [new exploratory pipeline](src/pipeline.py) runs input validation, paired scientific QC, five PCA scenarios, corrected group composition and paired-difference plots, and produces a versioned run manifest. It uses Python 3.12.3 and NumPy 2.2.6, with a separate pinned dependency file. See [run instructions and limitations](docs/REPRODUCIBILITY.md). CI verified 24/24 unit tests, real-input regression, nine valid SVGs per run, and 17 identical deterministic files from two full executions. See the [Phase 3 verification record](reports/phase3_verification.md) and [CI evidence](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47116463957). Outputs are local only while provenance and data-use terms remain unresolved.
 
 ## Dataset Overview
 
