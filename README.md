@@ -17,6 +17,10 @@ The input-integrity layer checks file fingerprints, data schemas, identifiers, c
 
 The new [scientific QC module](src/scientific_qc.py) implements count-conserving taxonomy aggregation, complete-pair reconciliation, paired descriptive summaries and five preprocessing sensitivity scenarios. See the [methodology and run instructions](docs/SCIENTIFIC_QC.md), [independent aggregate reference](reports/phase2_independent_reference.json) and [change record](reports/phase2_change_record.md). For regression verification run `python -m src.verify_baseline`. [Verified CI run](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271): 16 synthetic tests and the real-input aggregate regression passed on Python 3.12.3. The dataset remains under REVIEW. Run locally with explicit review acknowledgement. The historical notebook is unchanged; this is a separate exploratory correction layer.
 
+## Reproducibility — Phase 3 (under review)
+
+The [new exploratory pipeline](src/pipeline.py) runs input validation, paired scientific QC, five PCA scenarios, corrected group composition and paired-difference plots, and produces a versioned run manifest. It uses Python 3.12.3 and NumPy 2.2.6, with a separate pinned dependency file. See [run instructions and limitations](docs/REPRODUCIBILITY.md). CI checks two complete runs for deterministic output equality. Outputs are local only while provenance and data-use terms remain unresolved.
+
 ## Dataset Overview
 
 - **tumorOTU.tsv** – OTU count matrix
@@ -35,14 +39,14 @@ The new [scientific QC module](src/scientific_qc.py) implements count-conserving
 
 - `tumorOTU.tsv`, `tumorTax.csv`, `tumorMetadata.tsv` – historical input tables at repository root (OTU file is CSV despite its extension)
 - `microbiome_crc_analysis.ipynb` – historical Jupyter analysis
-- `src/`, `tests/`, `docs/`, `reports/` – phase 1 QA code, tests, documentation and aggregate reports
+- `src/`, `tests/`, `docs/`, `reports/` – QA and analysis code, tests, documentation and aggregate reports
 - `data_manifest.sha256` – baseline input fingerprints
-- `requirements.txt` – Python dependencies
+- `requirements.txt` – historical notebook dependencies; `requirements-analysis.txt` – pinned new workflow dependency
 - `LICENSE` – historical MIT code-licence designation
 
 ## Tools Used
 
-- Historical environment: Python 3.10 listed in original README; notebook records Python 3.13.3. Reproducible environment still to be established. Phase 1 validator tested using Python 3.13.5.
+- Historical environment: Python 3.10 listed in original README; notebook records Python 3.13.3. The new pipeline uses Python 3.12.3 and NumPy 2.2.6. The historical notebook is not rerun.
 - pandas, numpy, seaborn, matplotlib
 - scikit-learn for PCA
 
