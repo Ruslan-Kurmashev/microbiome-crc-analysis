@@ -15,7 +15,7 @@ The input-integrity layer checks file fingerprints, data schemas, identifiers, c
 
 ## Scientific QC — Phase 2 (under review)
 
-The new [scientific QC module](src/scientific_qc.py) implements count-conserving taxonomy aggregation, complete-pair reconciliation, paired descriptive summaries and five preprocessing sensitivity scenarios. See the [methodology and run instructions](docs/SCIENTIFIC_QC.md), [independent aggregate reference](reports/phase2_independent_reference.json) and [change record](reports/phase2_change_record.md). For regression verification run `python -m src.verify_baseline`. Run locally with explicit review acknowledgement. The historical notebook is unchanged; this is a separate exploratory correction layer.
+The new [scientific QC module](src/scientific_qc.py) implements count-conserving taxonomy aggregation, complete-pair reconciliation, paired descriptive summaries and five preprocessing sensitivity scenarios. See the [methodology and run instructions](docs/SCIENTIFIC_QC.md), [independent aggregate reference](reports/phase2_independent_reference.json) and [change record](reports/phase2_change_record.md). For regression verification run `python -m src.verify_baseline`. [Verified CI run](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271): 16 synthetic tests and the real-input aggregate regression passed on Python 3.12.3. The dataset remains under REVIEW. Run locally with explicit review acknowledgement. The historical notebook is unchanged; this is a separate exploratory correction layer.
 
 ## Dataset Overview
 

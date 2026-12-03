@@ -19,3 +19,7 @@ From the repository root using Python 3.10+:
 Exit 2 is expected and intentionally means REVIEW, not PASS. Exit 1 indicates an execution/validation failure. The explicit --allow-review flag authorises exploratory calculation only. Outputs stay in the ignored local folder; do not commit individual results or new data derivatives while data-use terms remain unresolved.
 
 The source hashes, input fingerprints and UTC run time are recorded in the aggregate output. The original notebook, figures and dependencies are unchanged; PCA rerun and pinned analysis environment remain separate work.
+
+## Verification evidence
+
+[GitHub Actions run 47114826271](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271) confirmed all 16 unit tests and the real-input regression on the committed implementation. The full scientific notebook has not yet been rerun. See [change and verification record](../reports/phase2_change_record.md).

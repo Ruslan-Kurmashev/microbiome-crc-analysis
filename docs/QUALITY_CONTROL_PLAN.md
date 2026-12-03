@@ -23,6 +23,6 @@ Exit codes: 0 = PASS; 1 = FAIL; 2 = REVIEW. REVIEW is expected for the current h
 
 The manifest was generated from the exact baseline text supplied by the GitHub file API. Runtime verification uses raw file bytes; check line-ending settings if a checkout differs. Never simply regenerate a checksum to resolve a mismatch.
 
-Baseline aggregate findings are an independent inspection, not output of the Python validator or evidence of successful execution. The exact committed Python source and tests were executed locally on synthetic fixtures; see [verification record](../reports/phase1_verification.md). A full real-input Python run remains open. Phase 2 will address aggregation, paired design and zero replacement; Phase 1 intentionally does not modify the scientific notebook.
+Baseline aggregate findings are an independent inspection, not output of the Python validator or evidence of successful execution. The exact committed Python source and tests were executed locally on synthetic fixtures; see [verification record](../reports/phase1_verification.md). The committed Python validator has now passed real-input regression in [GitHub Actions](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271); the data disposition remains REVIEW. Phase 2 will address aggregation, paired design and zero replacement; Phase 1 intentionally does not modify the scientific notebook.
 
 Reference: MHRA, Guidance on GxP data integrity (contextual learning reference only), https://www.gov.uk/government/publications/guidance-on-gxp-data-integrity .

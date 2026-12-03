@@ -36,11 +36,11 @@ Additional manual CLI checks using synthetic inputs:
 
 ## Actual dataset review
 
-The three actual historical input files were independently inspected programmatically through GitHub. See `baseline_qc.json` for aggregate findings. This was not a Python validator execution. The SHA-256 manifest was generated from the baseline file content returned by GitHub; hashing implementation was checked against a standard SHA-256 test vector. The actual checkout bytes still need to be verified using the committed Python validator.
+The three actual historical input files were independently inspected programmatically through GitHub. See `baseline_qc.json` for aggregate findings. This was not a Python validator execution. The SHA-256 manifest was generated from the baseline file content returned by GitHub; hashing implementation was checked against a standard SHA-256 test vector. The actual checkout bytes were subsequently verified by the committed Python validator in CI.
 
 ## Open verification actions
 
-- Execute the validator against a checkout of the actual QA branch, confirm exit 2 and compare all aggregate metrics to `baseline_qc.json`.
+- Completed: the real-input regression called the Python validator directly and verified SHA-256 and baseline aggregate metrics. The data disposition remains REVIEW; the actual-input CLI exit code and file output are not part of this CI regression. See [CI verification](https://github.com/Ruslan-Kurmashev/microbiome-crc-analysis/actions/runs/47114826271).
 - Retain the sample reconciliation CSV privately; do not commit it without confirmed data-use permission.
 - Review provenance, justify sample exclusions, correct aggregation and assess sensitivity before endorsing the revised scientific workflow.
 - Fully rerun the scientific notebook in a pinned environment after phase 2/3 work.
